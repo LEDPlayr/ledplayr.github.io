@@ -3,3 +3,8 @@
 @plugin "daisyui" {
   logs: false;
 }
+
+/* Keep inline code, such as ledplayr-import, from breaking at a hyphen */
+:not(pre) > code {
+  white-space: nowrap;
+}
