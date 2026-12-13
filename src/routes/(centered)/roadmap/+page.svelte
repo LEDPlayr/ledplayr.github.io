@@ -2,53 +2,29 @@
   <title>LEDPlayr: Roadmap</title>
 </svelte:head>
 
-<h2>(Somewhat) Planned Features</h2>
+<h1>Roadmap</h1>
+
+<h2>Done in 1.0</h2>
+
+<p>LEDPlayr 1.0 did what was planned, and some things that weren't:</p>
+
+<ul>
+  <li>Viewing a sequence in the web browser on the 3D display, as it's being made</li>
+  <li>Built-in effects and patterns, in a sequence editor of its own</li>
+  <li>Playing media: audio, and pictures, GIFs and videos on the lights</li>
+</ul>
 
 <p>
-  Most of what I need is included. Below is a list of what I may include if I find time / have
-  the need for it.
+  See the <a href="https://github.com/LEDPlayr/ledplayr/blob/main/release_notes.md">
+    release notes
+  </a> for everything in 1.0.
 </p>
 
-<ul>
-  <li>Docker images</li>
-  <li>Webcam streaming to the UI to make testing LED placement easier</li>
-  <li>
-    Ability to view a sequence in the Web browser on the 3D Display
-    <ul>
-      <li>I have no real need for this but it sounds fun and cool</li>
-    </ul>
-  </li>
-</ul>
+<h2>What's next</h2>
 
-<h2>Unplanned Features</h2>
-
-<ul>
-  <li>
-    Built-in sequences and patterns
-    <ul>
-      <li>
-        I use xLights for sequencing or WLED does a decent job of timed pre-planned sequencing
-      </li>
-    </ul>
-  </li>
-  <li>Playing of media</li>
-</ul>
-
-<h2>Known Issues</h2>
-
-<ul>
-  <li>
-    Uploading via xLights can result in a sequence that has one less node than intended
-    <ul>
-      <li>This only happens when uploading sequences at the same time as outputs</li>
-      <li>
-        It is advisable to untick all sequences and select "All" in the "UDP Out" column to
-        upload outputs
-      </li>
-      <li>
-        After initial output upload select "None" in the "UDP Out" column and tick sequences
-      </li>
-      <li>This issue is being actively investigated</li>
-    </ul>
-  </li>
-</ul>
+<p>
+  Nothing is planned yet: 1.0 covers what's needed for now. Ideas and bug reports are welcome on <a
+    href="https://github.com/LEDPlayr/ledplayr/issues">
+    GitHub
+  </a>.
+</p>
