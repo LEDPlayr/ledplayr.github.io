@@ -3,37 +3,92 @@
 
   import { asset } from "$app/paths";
 
-  const images: { title: string; img: AssetPath }[] = [
-    { title: "About page on Desktop", img: "screenshots/desktop/about.png" },
-    { title: "Sequences page on Desktop", img: "screenshots/desktop/sequences.png" },
-    { title: "Playlists page on Desktop", img: "screenshots/desktop/playlists.png" },
-    { title: "Schedules page on Desktop", img: "screenshots/desktop/schedules.png" },
-    { title: "Outputs page on Desktop", img: "screenshots/desktop/outputs.png" },
-    { title: "3D Virtual Display page on Desktop", img: "screenshots/desktop/display.png" },
-    { title: "About page on Mobile", img: "screenshots/mobile/about.png" },
-    { title: "Sequences page on Mobile", img: "screenshots/mobile/sequences.png" },
-    { title: "Playlists page on Mobile", img: "screenshots/mobile/playlists.png" },
-    { title: "Schedules page on Mobile", img: "screenshots/mobile/schedules.png" },
-    { title: "Outputs page on Mobile", img: "screenshots/mobile/outputs.png" },
-    { title: "3D Virtual Display page on Mobile", img: "screenshots/mobile/display.png" },
+  type Device = "desktop" | "mobile";
+
+  interface Shot {
+    file: string;
+    title: string;
+    caption: string;
+  }
+
+  // Grouped and ordered as in the app's sidebar
+  const groups: { name: string; shots: Shot[] }[] = [
+    {
+      name: "Show",
+      shots: [
+        {
+          file: "dashboard",
+          title: "Dashboard",
+          caption: "What's playing, what's next and anything that needs attention",
+        },
+        { file: "sequences", title: "Sequences", caption: "Every sequence, ready to play" },
+        { file: "playlists", title: "Playlists", caption: "Sequences and media in order" },
+        { file: "schedules", title: "Schedules", caption: "When each playlist runs" },
+      ],
+    },
+    {
+      name: "Create",
+      shots: [
+        { file: "editor", title: "Sequence Editor", caption: "Your projects" },
+        {
+          file: "sequence-editor",
+          title: "Editing a Sequence",
+          caption: "Effects on a timeline, with audio and a 3D preview",
+        },
+        { file: "pictures", title: "Pictures", caption: "Images to use in effects" },
+      ],
+    },
+    {
+      name: "House",
+      shots: [
+        {
+          file: "layout",
+          title: "Layout & Groups",
+          caption: "The house in 3D, with every model in place",
+        },
+        { file: "submodels", title: "Submodels", caption: "Picking lights out of a model" },
+        { file: "controllers", title: "Controllers", caption: "Where the lights are wired" },
+        { file: "test-lights", title: "Test Lights", caption: "Check every light works" },
+      ],
+    },
+    {
+      name: "System",
+      shots: [
+        { file: "buttons", title: "Buttons", caption: "Physical buttons that trigger actions" },
+        { file: "settings", title: "Settings", caption: "Everything else in one place" },
+        { file: "sync", title: "Sync", caption: "Keep several LEDPlayrs in step" },
+        { file: "about", title: "About", caption: "The system LEDPlayr is running on" },
+        { file: "release-notes", title: "Release Notes", caption: "What's new" },
+      ],
+    },
   ];
 
+  const all = groups.flatMap((g) => g.shots);
+
+  let device: Device = $state("desktop");
   let modal: HTMLDialogElement;
   let curr = $state(0);
 
+  const src = (shot: Shot): string =>
+    asset(`screenshots/${device}/${shot.file}.png` as AssetPath);
+
   const next = () => {
-    curr++;
-    if (curr > images.length) curr = 0;
+    curr = (curr + 1) % all.length;
   };
 
   const prev = () => {
-    curr--;
-    if (curr < 0) curr = images.length - 1;
+    curr = (curr - 1 + all.length) % all.length;
   };
 
-  const showModal = (idx: number) => {
-    curr = idx;
+  const show = (shot: Shot) => {
+    curr = all.indexOf(shot);
     modal.showModal();
+  };
+
+  const onkeydown = (e: KeyboardEvent) => {
+    if (!modal.open) return;
+    if (e.key === "ArrowRight") next();
+    if (e.key === "ArrowLeft") prev();
   };
 </script>
 
@@ -41,25 +96,28 @@
   <title>LEDPlayr: Screenshots</title>
 </svelte:head>
 
-<dialog bind:this={modal} class="modal">
-  <div class="card modal-box card-compact bg-base-100 container shadow-xl">
-    <img
-      class="modal-img max-h-full flex-grow object-contain"
-      src={asset(images[curr].img)}
-      alt={images[curr].title} />
+<svelte:window {onkeydown} />
 
-    <div
-      class="absolute top-1/2 right-5 left-5 flex -translate-y-1/2 transform justify-between">
-      <button onclick={prev} class="btn btn-circle">❮</button>
-      <button onclick={next} class="btn btn-circle">❯</button>
+<dialog bind:this={modal} class="modal">
+  <div
+    class="modal-box flex max-h-[calc(100vh-2rem)] max-w-[min(100vw-2rem,120rem)] flex-col p-0">
+    <div class="flex items-center gap-2 p-3">
+      <button onclick={prev} class="btn btn-circle btn-sm" aria-label="Previous">❮</button>
+      <div class="flex-grow text-center">
+        <h2 class="font-bold">{all[curr]!.title}</h2>
+        <p class="text-sm opacity-70">{all[curr]!.caption}</p>
+      </div>
+      <button onclick={next} class="btn btn-circle btn-sm" aria-label="Next">❯</button>
+      <form method="dialog">
+        <button class="btn btn-circle btn-ghost btn-sm" aria-label="Close">✕</button>
+      </form>
     </div>
 
-    <form method="dialog">
-      <button class="btn btn-circle btn-ghost btn-sm absolute top-2 right-2">✕</button>
-    </form>
-
-    <div class="card-body flex-none">
-      <h2 class="card-title mx-auto">{images[curr].title}</h2>
+    <div class="overflow-y-auto">
+      <img
+        class="m-auto {device === 'desktop' ? 'w-full' : 'w-[375px] max-w-full'}"
+        src={src(all[curr]!)}
+        alt="{all[curr]!.title} on {device}" />
     </div>
   </div>
 
@@ -69,70 +127,55 @@
 </dialog>
 
 <div class="container mx-auto p-4">
-  <ul class="flex flex-wrap gap-4">
-    {#each images as img, idx (img.img)}
-      <li class="thumb m-auto flex-grow text-center">
-        <button
-          onclick={() => {
-            showModal(idx);
-          }}>
-          <figure class="border-neutral-content border">
-            <img
-              class="thumb-img m-auto object-cover p-2 align-bottom"
-              src={asset(img.img)}
-              alt={img.title} />
-            <figcaption class="border-neutral-content border-t p-2 text-center">
-              {img.title}
-            </figcaption>
-          </figure>
-        </button>
-      </li>
-    {/each}
-  </ul>
-</div>
+  <div class="mb-6 flex justify-center">
+    <div role="tablist" class="tabs tabs-box">
+      <button
+        role="tab"
+        class="tab"
+        class:tab-active={device === "desktop"}
+        aria-selected={device === "desktop"}
+        onclick={() => (device = "desktop")}>
+        Desktop
+      </button>
+      <button
+        role="tab"
+        class="tab"
+        class:tab-active={device === "mobile"}
+        aria-selected={device === "mobile"}
+        onclick={() => (device = "mobile")}>
+        Mobile
+      </button>
+    </div>
+  </div>
 
-<style>
-  .modal-box {
-    min-height: calc(100vh - 5em);
-  }
-  .modal-img {
-    max-height: calc(100vh - 12em);
-  }
-  :root {
-    --img-m-h: 50vh;
-    --img-m-w: 76vw;
-  }
-  .thumb {
-    max-height: var(--img-m-h);
-    max-width: var(--img-m-w);
-  }
-  .thumb-img {
-    max-height: calc(var(--img-m-h) - 3.5rem);
-    max-width: calc(var(--img-m-w) - 1.5rem);
-  }
-  @media (min-width: 640px) {
-    :root {
-      --img-m-w: 65vw;
-    }
-  }
-  @media (min-width: 768px) {
-    :root {
-      --img-m-w: 55vw;
-    }
-  }
-  @media (min-width: 1024px) {
-    :root {
-      --img-m-w: 45vw;
-    }
-  }
-  @media (min-width: 1280px) {
-    :root {
-      --img-m-w: 35vw;
-    }
-  }
-  @media (min-width: 1536px) {
-    :root {
-      --img-m-w: 25vw;
-    }
-  }
-</style>
+  {#each groups as group (group.name)}
+    <section class="mb-10">
+      <h2 class="mb-4 text-2xl font-bold">{group.name}</h2>
+      <ul
+        class="grid gap-4 {device === 'desktop'
+          ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3'
+          : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6'}">
+        {#each group.shots as shot (shot.file)}
+          <li>
+            <button class="block h-full w-full text-left" onclick={() => show(shot)}>
+              <figure
+                class="border-base-content/20 hover:border-primary h-full overflow-hidden rounded-lg border transition-colors">
+                <img
+                  class="w-full object-cover object-top {device === 'desktop'
+                    ? 'aspect-[1800/1106]'
+                    : 'aspect-[375/800]'}"
+                  loading="lazy"
+                  src={src(shot)}
+                  alt="{shot.title} on {device}" />
+                <figcaption class="border-base-content/20 border-t p-2">
+                  <div class="font-semibold">{shot.title}</div>
+                  <div class="text-sm opacity-70">{shot.caption}</div>
+                </figcaption>
+              </figure>
+            </button>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/each}
+</div>
