@@ -1,50 +1,116 @@
+<script lang="ts">
+  import { resolve } from "$app/paths";
+
+  const docs = "https://github.com/LEDPlayr/ledplayr/blob/main/docs";
+</script>
+
 <svelte:head>
   <title>LEDPlayr: About</title>
 </svelte:head>
 
-<h2>What is supported?</h2>
+<h1>About LEDPlayr</h1>
+
+<p>
+  LEDPlayr plays light shows. It keeps the layout of your lights, makes sequences for them, and
+  plays those sequences to your controllers on a schedule. It runs on anything from a Raspberry
+  Pi to a laptop, and everything is done from its web interface, on a computer or a phone.
+</p>
+
+<p>
+  Since 1.0 it's a whole show in one program: a show can be built, played and looked after
+  without xLights or FPP. See the
+  <a href="https://github.com/LEDPlayr/ledplayr/blob/main/release_notes.md">release notes</a>
+  for everything that's new, and <a href={resolve("/screenshots")}>the screenshots</a> to see it.
+</p>
+
+<h2>The layout</h2>
 
 <ul>
   <li>
-    xLights integration
-    <ul>
-      <li>
-        LEDPlayr will appear as a v6 FPP instance allowing model, outputs, and sequence uploads
-        straight from xLights
-      </li>
-      <li>
-        LEDPlayr supports the FPP discovery protocol so should be automatically found on your
-        network
-      </li>
-    </ul>
+    Make models from six shapes: paths, arcs, round shapes such as trees, grids for matrices,
+    icicles, and drawings on squared paper.
   </li>
-  <li>FSEQ files - this the rendered file from xLights</li>
-  <li>Playlists with multiple sequences</li>
   <li>
-    Schedulingf of sequences
-    <ul>
-      <li>By date, day of the week, and time period</li>
-    </ul>
+    Place them in 3D, in metres, in front of one or more meshes, such as a scan of your house.
   </li>
-  <li>Display of logs in the WebUI</li>
-  <li>Dark mode</li>
+  <li>Pick submodels in 3D, by light or by strand, and make groups of models and submodels.</li>
   <li>
-    Ability to test models
-    <ul>
-      <li>A combination of static and moving patterns can be used to test models</li>
-    </ul>
+    Wire controllers with a list of models, in order. Moving a model or changing the order never
+    changes a sequence.
+  </li>
+  <li>Test every model, submodel or group with solid, chase and pattern tests.</li>
+</ul>
+
+<h2>The sequence editor</h2>
+
+<ul>
+  <li>
+    Layers of effects on everything, a model, a submodel or a group, with blend modes and
+    opacity.
+  </li>
+  <li>
+    27 effects, in Basic, Movement, Nature, Music, Celebration and Pictures. Music effects
+    follow the audio's bass, middle, treble and beats.
+  </li>
+  <li>
+    Audio clips with a waveform, and a live 3D preview that can pop out to a second screen.
+  </li>
+  <li>Pictures, GIFs and videos on the lights.</li>
+  <li>
+    Lyrics that turn into mouth shapes, and faces that sing them. xLights' faces work as they
+    are.
+  </li>
+  <li>
+    <strong>Bake</strong> turns a project into a sequence, in the browser, with its audio mixed down.
   </li>
 </ul>
 
-<h2>What isn't supported?</h2>
+<h2>Playing a show</h2>
 
 <ul>
-  <li>Essentially any form of error handling if you mess up your config</li>
+  <li>Playlists of sequences, and schedules by date, day of the week and time.</li>
   <li>
-    Playing of media
-    <ul>
-      <li>Uploads from xLights will be accepted but there is no facility to play media</li>
-    </ul>
+    A Dashboard that says what's playing, what's next, and what needs attention, such as a
+    controller that can't be reached or a button with a low battery.
+  </li>
+  <li>Audio through the chosen output, including Bluetooth speakers.</li>
+  <li>
+    <strong>Sync</strong> compares two LEDPlayrs and copies between them, so a show can be built on
+    a laptop and played on a Raspberry Pi.
+  </li>
+  <li>
+    <strong>Buttons</strong> that play a sequence or playlist, over serial or HTTP, using
+    <a href="{docs}/internals/ButtonProtocol.md">a written-down protocol</a>.
+  </li>
+</ul>
+
+<h2>Coming from xLights or FPP</h2>
+
+<p>
+  Before 1.0, LEDPlayr appeared to xLights as an FPP player, and played what xLights uploaded.
+  It doesn't any more. Instead, a show is brought over once with <code>ledplayr-import</code>,
+  which xLights uploads to as if it were FPP, and is carried on with in LEDPlayr. Models
+  imported this way can be rebuilt as shapes, and imported sequences can be used as clips. See
+  <a href="{docs}/guide/FromXLights.md">Moving from xLights</a>.
+</p>
+
+<p>
+  Upgrading from 0.5 changes how a show is stored, so it takes a few steps. The
+  <a href="https://github.com/LEDPlayr/ledplayr/blob/main/release_notes.md#upgrading-from-05">
+    release notes
+  </a> list them.
+</p>
+
+<h2>What it doesn't do</h2>
+
+<ul>
+  <li>
+    Controllers are sent to with DDP only. Controllers that only understand E1.31 or Art-Net
+    won't work, though most that work with FPP or xLights understand DDP.
+  </li>
+  <li>It runs on Linux only, on x86_64 or aarch64, such as a Raspberry Pi 3 or later.</li>
+  <li>
+    It has no FPP-style API, and two LEDPlayrs can only sync when they're the same version.
   </li>
 </ul>
 
@@ -52,7 +118,18 @@
 
 <p>
   It does and it has a LOT more features. LEDPlayr was born out of my frustration downloading a
-  near 800MB docker image onto a storage and memory constrained RaspberryPi 3B and also my
-  desire to learn rust. Those may not be particularly good reasons but we are where we are and I
-  learnt a lot along the way 😀 Hopefully someone else find use in my efforts.
+  near 800MB docker image onto a storage and memory constrained Raspberry Pi 3B and also my
+  desire to learn Rust. Those may not be particularly good reasons but we are where we are and I
+  learnt a lot along the way 😀 Hopefully someone else finds use in my efforts.
 </p>
+
+<h2>Find out more</h2>
+
+<ul>
+  <li><a href={resolve("/(centered)/getting_started")}>Getting started</a></li>
+  <li><a href="{docs}/README.md">The documentation</a></li>
+  <li>
+    <a href="https://github.com/LEDPlayr/ledplayr/blob/main/release_notes.md">Release notes</a>
+  </li>
+  <li><a href="https://github.com/LEDPlayr/ledplayr">The code on GitHub</a></li>
+</ul>
