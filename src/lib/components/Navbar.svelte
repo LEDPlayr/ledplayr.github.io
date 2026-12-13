@@ -2,7 +2,7 @@
   import PhGithubLogo from "virtual:icons/ph/github-logo";
   import PhList from "virtual:icons/ph/list";
 
-  import { darkMode } from "$lib/stores.svelte";
+  import { darkMode } from "#lib/stores.svelte.ts";
   import Navigation from "./Navigation.svelte";
 </script>
 
@@ -63,7 +63,9 @@
       <a
         href="https://github.com/LEDPlayr/ledplayr"
         target="_blank"
-        class="btn btn-circle btn-ghost"><PhGithubLogo class="text-xl" /></a>
+        class="btn btn-circle btn-ghost">
+        <PhGithubLogo class="text-xl" />
+      </a>
     </div>
   </div>
 </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { route } from "$lib/ROUTES";
+  import { resolve } from "$app/paths";
 
   interface Props {
     class: string;
@@ -8,10 +8,10 @@
 </script>
 
 <ul class={cls}>
-  <li><a href={route("/")}>Home</a></li>
-  <li><a href={route("/about")}>About</a></li>
-  <li><a href={route("/getting_started")}>Getting Started</a></li>
-  <li><a href={route("/roadmap")}>Roadmap</a></li>
-  <li><a href={route("/developers")}>Developers</a></li>
-  <li><a href={route("/screenshots")}>Screenshots</a></li>
+  <li><a href={resolve("/")}>Home</a></li>
+  <li><a href={resolve("/(centered)/about")}>About</a></li>
+  <li><a href={resolve("/(centered)/getting_started")}>Getting Started</a></li>
+  <li><a href={resolve("/(centered)/roadmap")}>Roadmap</a></li>
+  <li><a href={resolve("/(centered)/developers")}>Developers</a></li>
+  <li><a href={resolve("/screenshots")}>Screenshots</a></li>
 </ul>

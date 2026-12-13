@@ -1,29 +1,26 @@
-import type { UserConfig } from "vite";
-
+import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite";
 import Icons from "unplugin-icons/vite";
 import { defineConfig } from "vite";
-import { kitRoutes } from "vite-plugin-kit-routes";
 
-const cfg: UserConfig = {
-  css: {
-    preprocessorOptions: {
-      scss: {
-        api: "modern-compiler",
-      },
-    },
-  },
+export default defineConfig({
   plugins: [
-    sveltekit(),
+    sveltekit({
+      preprocess: vitePreprocess(),
+      adapter: adapter({
+        pages: "build",
+        precompress: false,
+        strict: true,
+      }),
+      compilerOptions: {
+        runes: true,
+      },
+    }),
     Icons({
       compiler: "svelte",
     }),
-    kitRoutes({
-      post_update_run: "pnpm exec prettier -w ./src/lib/ROUTES.ts",
-    }),
     tailwindcss(),
   ],
-};
-
-export default defineConfig(cfg);
+});

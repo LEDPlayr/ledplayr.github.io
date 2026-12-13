@@ -3,8 +3,8 @@
 
   import { onMount } from "svelte";
 
-  import Navbar from "$lib/components/Navbar.svelte";
-  import { darkMode } from "$lib/stores.svelte";
+  import Navbar from "#lib/components/Navbar.svelte";
+  import { darkMode } from "#lib/stores.svelte.ts";
 
   let { children } = $props();
   let prefersDarkMode = $state(false);

@@ -1,19 +1,21 @@
 <script lang="ts">
-  import { base } from "$app/paths";
+  import type { AssetPath } from "$app/types";
 
-  const images = [
-    { title: "About page on Desktop", img: `desktop/about.png` },
-    { title: "Sequences page on Desktop", img: `desktop/sequences.png` },
-    { title: "Playlists page on Desktop", img: `desktop/playlists.png` },
-    { title: "Schedules page on Desktop", img: `desktop/schedules.png` },
-    { title: "Outputs page on Desktop", img: `desktop/outputs.png` },
-    { title: "3D Virtual Display page on Desktop", img: `desktop/display.png` },
-    { title: "About page on Mobile", img: `mobile/about.png` },
-    { title: "Sequences page on Mobile", img: `mobile/sequences.png` },
-    { title: "Playlists page on Mobile", img: `mobile/playlists.png` },
-    { title: "Schedules page on Mobile", img: `mobile/schedules.png` },
-    { title: "Outputs page on Mobile", img: `mobile/outputs.png` },
-    { title: "3D Virtual Display page on Mobile", img: `mobile/display.png` },
+  import { asset } from "$app/paths";
+
+  const images: { title: string; img: AssetPath }[] = [
+    { title: "About page on Desktop", img: "screenshots/desktop/about.png" },
+    { title: "Sequences page on Desktop", img: "screenshots/desktop/sequences.png" },
+    { title: "Playlists page on Desktop", img: "screenshots/desktop/playlists.png" },
+    { title: "Schedules page on Desktop", img: "screenshots/desktop/schedules.png" },
+    { title: "Outputs page on Desktop", img: "screenshots/desktop/outputs.png" },
+    { title: "3D Virtual Display page on Desktop", img: "screenshots/desktop/display.png" },
+    { title: "About page on Mobile", img: "screenshots/mobile/about.png" },
+    { title: "Sequences page on Mobile", img: "screenshots/mobile/sequences.png" },
+    { title: "Playlists page on Mobile", img: "screenshots/mobile/playlists.png" },
+    { title: "Schedules page on Mobile", img: "screenshots/mobile/schedules.png" },
+    { title: "Outputs page on Mobile", img: "screenshots/mobile/outputs.png" },
+    { title: "3D Virtual Display page on Mobile", img: "screenshots/mobile/display.png" },
   ];
 
   let modal: HTMLDialogElement;
@@ -43,7 +45,7 @@
   <div class="card modal-box card-compact bg-base-100 container shadow-xl">
     <img
       class="modal-img max-h-full flex-grow object-contain"
-      src="{base}/screenshots/{images[curr].img}"
+      src={asset(images[curr].img)}
       alt={images[curr].title} />
 
     <div
@@ -77,7 +79,7 @@
           <figure class="border-neutral-content border">
             <img
               class="thumb-img m-auto object-cover p-2 align-bottom"
-              src="{base}/screenshots/{img.img}"
+              src={asset(img.img)}
               alt={img.title} />
             <figcaption class="border-neutral-content border-t p-2 text-center">
               {img.title}

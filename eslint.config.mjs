@@ -1,14 +1,13 @@
 import js from "@eslint/js";
-import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import tsParser from "@typescript-eslint/parser";
 import esLintConfigPrettier from "eslint-config-prettier";
 import svelte from "eslint-plugin-svelte";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
 import parser from "svelte-eslint-parser";
 import ts from "typescript-eslint";
 
-/** @type {import('eslint').Linter.Config[] } */
-export default [
+export default defineConfig([
   {
     ignores: [
       "**/.DS_Store",
@@ -31,10 +30,6 @@ export default [
   esLintConfigPrettier,
 
   {
-    plugins: {
-      "@typescript-eslint": typescriptEslint,
-    },
-
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -86,4 +81,4 @@ export default [
       },
     },
   },
-];
+]);
