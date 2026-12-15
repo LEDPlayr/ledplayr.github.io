@@ -22,7 +22,7 @@
     {
       icon: PhFilmStrip,
       title: "A sequence editor",
-      text: "Layers of effects on models, parts of models and groups, with audio and a live 3D preview. It works on a phone too.",
+      text: "Layers of effects on models, parts of models and groups, with transitions, audio, undo and a live 3D preview. Split a song into chapters that play as a playlist. It works on a phone too.",
     },
     {
       icon: PhSparkle,
@@ -80,7 +80,7 @@
         href="https://github.com/LEDPlayr/ledplayr/blob/main/release_notes.md"
         rel="external noopener"
         target="_blank">
-        What's new in 1.0
+        What's new in 1.2
         <PhArrowSquareOut class="opacity-60" aria-label="Opens in a new tab" />
       </a>
     </div>

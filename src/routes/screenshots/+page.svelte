@@ -36,6 +36,7 @@
           caption: "Effects on a timeline, with audio and a 3D preview",
         },
         { file: "pictures", title: "Pictures", caption: "Images to use in effects" },
+        { file: "audio", title: "Audio", caption: "Songs for the audio lane" },
       ],
     },
     {
@@ -55,9 +56,13 @@
       name: "System",
       shots: [
         { file: "buttons", title: "Buttons", caption: "Physical buttons that trigger actions" },
-        { file: "settings", title: "Settings", caption: "Everything else in one place" },
+        {
+          file: "settings",
+          title: "Settings",
+          caption: "The system, clock, Bluetooth and audio output",
+        },
         { file: "sync", title: "Sync", caption: "Keep several LEDPlayrs in step" },
-        { file: "about", title: "About", caption: "The system LEDPlayr is running on" },
+        { file: "logs", title: "Logs", caption: "What LEDPlayr has been doing" },
         { file: "release-notes", title: "Release Notes", caption: "What's new" },
       ],
     },

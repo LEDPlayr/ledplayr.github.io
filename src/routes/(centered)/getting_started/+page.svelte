@@ -38,8 +38,10 @@ database_url = "/usr/local/share/ledplayr/db.sqlite"
 storage = "/usr/local/share/ledplayr/storage"</pre>
 
 <p>
-  Everything else, such as the web port, logging, the audio output and button receivers, has a
-  default. See <a href="{docs}/guide/Installing.md#configuration">Configuration</a>.
+  Everything else, such as the web port, logging and button receivers, has a default. The audio
+  output is chosen on the Settings page. See <a href="{docs}/guide/Installing.md#configuration">
+    Configuration
+  </a>.
 </p>
 
 <h2>3. Run it</h2>
@@ -50,6 +52,12 @@ storage = "/usr/local/share/ledplayr/storage"</pre>
   Then open <code>http://&lt;the machine's address&gt;:3000</code> in a browser. To have it
   start with the machine, see
   <a href="{docs}/guide/Installing.md#running-it-as-a-service">Running it as a service</a>.
+</p>
+
+<p>
+  LEDPlayr answers to its IP address, its hostname, <code>localhost</code> and
+  <code>.local</code> names. To reach it by any other name, such as a DNS name or through a
+  reverse proxy, add that name to <code>hosts</code> in the config's <code>[web]</code> section.
 </p>
 
 <h2>4. Build a show</h2>

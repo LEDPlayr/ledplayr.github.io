@@ -60,9 +60,20 @@
     Lyrics that turn into mouth shapes, and faces that sing them. xLights' faces work as they
     are.
   </li>
+  <li>Transitions in and out of clips: fades, wipes and dissolves.</li>
+  <li>
+    Select many clips at once to move, resize, copy and paste them, even into another project,
+    with undo and redo for every change.
+  </li>
+  <li>
+    Markers that split a song into chapters, baked into a playlist that plays an intro once and
+    then repeats a loop.
+  </li>
   <li>
     <strong>Bake</strong> turns a project into a sequence, in the browser, with its audio mixed down.
+    Projects that need baking say so, and can be baked from the list.
   </li>
+  <li>An Audio page, with each file's waveform and the projects and sequences that use it.</li>
 </ul>
 
 <h2>Playing a show</h2>
@@ -73,7 +84,10 @@
     A Dashboard that says what's playing, what's next, and what needs attention, such as a
     controller that can't be reached or a button with a low battery.
   </li>
-  <li>Audio through the chosen output, including Bluetooth speakers.</li>
+  <li>
+    Audio through the chosen output, including Bluetooth speakers, with its volume set from the
+    Settings page.
+  </li>
   <li>
     <strong>Sync</strong> compares two LEDPlayrs and copies between them, so a show can be built on
     a laptop and played on a Raspberry Pi.
@@ -111,6 +125,10 @@
   <li>It runs on Linux only, on x86_64 or aarch64, such as a Raspberry Pi 3 or later.</li>
   <li>
     It has no FPP-style API, and two LEDPlayrs can only sync when they're the same version.
+  </li>
+  <li>
+    Video files can't be played as media, such as to a screen. Videos can be shown on the
+    lights, from the Pictures page.
   </li>
 </ul>
 

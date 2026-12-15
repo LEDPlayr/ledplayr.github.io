@@ -51,7 +51,8 @@
 <p>
   <a href="{internals}/Architecture.md">Architecture</a> goes further, and the
   <a href="https://github.com/LEDPlayr/ledplayr/tree/main/docs/internals">internals docs</a> cover
-  the layout model, the sequence editor, pictures, lip sync, sync, the player and the button protocol.
+  the layout model, the sequence editor, pictures, lip sync, sync, the player, the button protocol
+  and the web app's style guide.
 </p>
 
 <h2>How to build</h2>
@@ -114,6 +115,8 @@ pnpm run openapi</pre>
 
 <p>
   The web app only talks to the server through that client, so a change to the API that the app
-  doesn't follow fails to type-check. A running LEDPlayr serves its API docs at
+  doesn't follow fails to type-check. The paths follow one scheme, described in
+  <a href="{internals}/Architecture.md">Architecture</a>. A running LEDPlayr serves its API docs
+  at
   <code>/rapidoc</code>.
 </p>
